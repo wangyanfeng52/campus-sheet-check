@@ -1,0 +1,12 @@
+node_modules/
+.env*
+*.log
+*.xlsx
+!examples/yucai-demo.xlsx
+*.xls
+*.xlsm
+*.csv
+*.zip
+~$*
+.DS_Store
+Thumbs.db

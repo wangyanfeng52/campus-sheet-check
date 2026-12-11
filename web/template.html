@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src data:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>高校 Excel 报表校验器</title>
+<style>/*__STYLE__*/</style>
+</head>
+<body>
+<header><div class="bar"><div class="identity"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>高校 Excel 报表校验器</div><span class="privacy"><i aria-hidden="true"></i> 离线运行</span></div></header>
+<main>
+  <h1>批量核验报表</h1>
+  <p class="intro">按填写规则核对 Excel，定位到需要修改的单元格。文件仅在本机读取。</p>
+  <div class="desk">
+    <section class="panel setup" aria-labelledby="inputTitle">
+      <h2 id="inputTitle">选择报表</h2>
+      <div id="drop" class="drop"><span class="sheetIcon" aria-hidden="true"><i></i></span>
+        <p>将 Excel 文件拖到这里</p><span class="hint">.xlsx 格式，可同时选择多份</span>
+        <button type="button" id="pick" class="primary">选择本地报表</button>
+        <input type="file" id="files" accept=".xlsx" multiple hidden>
+      </div>
+      <div class="rules"><h3>当前规则包</h3><p id="packName"></p>
+      <details id="ruleDetails"><summary>查看或更换规则</summary>
+        <p id="packScope" class="hint"></p><ul id="ruleList"></ul>
+        <div class="actions"><button id="importRules">导入 JSON 规则包</button><button id="resetRules" class="quiet" hidden>恢复内置规则</button></div>
+        <input type="file" id="ruleFile" accept=".json,application/json" hidden>
+      </details></div>
+      <div class="demo"><h3>先用虚构材料试一遍</h3>
+        <p class="hint">内置样例有 10 条成果记录，含 3 处填报问题。</p>
+        <button id="demo">运行虚构样例</button> <button id="sample" class="quiet">下载样例表</button>
+      </div>
+    </section>
+    <section class="panel results" aria-labelledby="resultTitle">
+      <div class="topline"><h2 id="resultTitle">校验结果</h2><button id="csv" disabled>导出 CSV</button></div>
+      <p id="progress" role="status" aria-live="polite"></p>
+      <div id="empty"><span class="emptyMark" aria-hidden="true">▤</span><h3>尚无校验结果</h3><p>选择报表或运行左侧样例后，可在这里查看问题位置。</p></div>
+      <div id="output" hidden>
+        <div class="metrics"><div><b id="total"></b><span>份报表</span></div><div><b id="review"></b><span>份需修改</span></div><div><b id="issueCount"></b><span>处问题</span></div><div><b id="blocked"></b><span>份未完成</span></div></div>
+        <p id="reportScope" class="hint"></p>
+        <div class="filters"><label>文件<select id="fileFilter"><option value="">全部文件</option></select></label>
+        <label>状态<select id="statusFilter"><option value="">全部状态</option><option value="review">需修改</option><option value="blocked">未完成校验</option><option value="clear">通过</option></select></label></div>
+        <div class="tableWrap"><table><caption class="sr">按文件和单元格排列的校验明细</caption><thead><tr><th>文件与位置</th><th>检查项</th><th>原因</th></tr></thead><tbody id="bodyRows"></tbody></table></div>
+        <div class="pages"><span id="count"></span><div><button id="previous" aria-label="上一页">上一页</button> <button id="next" aria-label="下一页">下一页</button></div></div>
+      </div>
+    </section>
+  </div>
+  <footer>单次最多 50 份，每份不超过 8 MiB。原工作簿按只读方式处理。</footer>
+  <noscript>请在本地浏览器中启用 JavaScript 后打开此工具。</noscript>
+</main>
+<script src="data:text/javascript;base64,__SCRIPT_BASE64__"></script>
+<!--__LICENSES__-->
+</body></html>

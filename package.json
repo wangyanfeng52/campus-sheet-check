@@ -1,0 +1,14 @@
+{
+  "name": "campus-sheet-check",
+  "version": "0.1.0",
+  "description": "高校 Excel 报表离线批量校验器",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "start": "node api/server.cjs"
+  },
+  "devDependencies": { "esbuild": "0.28.2", "fflate": "0.8.4", "sax": "1.6.1" }
+}

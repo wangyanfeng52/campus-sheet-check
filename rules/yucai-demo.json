@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "name": "育才成果自评（演示）",
+  "sheet": "成果自评",
+  "headerRow": 5,
+  "recordFields": [
+    "成果编号",
+    "成果名称",
+    "自评分",
+    "佐证编号"
+  ],
+  "rules": [
+    {
+      "type": "required",
+      "field": "成果编号"
+    },
+    {
+      "type": "unique",
+      "field": "成果编号"
+    },
+    {
+      "type": "required",
+      "field": "成果名称"
+    },
+    {
+      "type": "required",
+      "field": "自评分"
+    },
+    {
+      "type": "range",
+      "field": "自评分",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "type": "required",
+      "field": "佐证编号",
+      "whenPresent": "成果名称"
+    },
+    {
+      "type": "required",
+      "field": "权重"
+    },
+    {
+      "type": "range",
+      "field": "权重",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "type": "formula",
+      "field": "加权分"
+    }
+  ]
+}
